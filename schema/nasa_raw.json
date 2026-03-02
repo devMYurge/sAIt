@@ -1,0 +1,17 @@
+{
+  "description": "Bronze layer — raw STAC metadata ingested from NASA CMR-STAC.",
+  "partitioning": "DAY on datetime",
+  "clustering": ["geometry", "agency"],
+  "fields": [
+    { "name": "id",           "type": "STRING",    "description": "STAC item ID (unique per agency)" },
+    { "name": "agency",       "type": "STRING",    "description": "Source agency: nasa | esa | usgs" },
+    { "name": "collection",   "type": "STRING",    "description": "STAC collection name" },
+    { "name": "datetime",     "type": "TIMESTAMP", "description": "Observation datetime UTC" },
+    { "name": "geometry",     "type": "GEOGRAPHY", "description": "Footprint polygon WGS84 (GEOGRAPHY native)" },
+    { "name": "cloud_cover",  "type": "FLOAT64",   "description": "Cloud cover 0–100. Normalised from eo:cloud_cover or agency equivalent." },
+    { "name": "platform",     "type": "STRING",    "description": "Satellite platform (e.g. landsat-8, sentinel-2a)" },
+    { "name": "instruments",  "type": "STRING",    "description": "Comma-separated instrument list" },
+    { "name": "raw_metadata", "type": "JSON",      "description": "Full STAC item dict — preserves all agency-specific fields" },
+    { "name": "ingested_at",  "type": "TIMESTAMP", "description": "Pipeline UTC timestamp when row was written to BQ" }
+  ]
+}

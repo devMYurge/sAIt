@@ -1,0 +1,18 @@
+{
+  "description": "Bronze layer — raw STAC metadata ingested from ESA Copernicus Data Space.",
+  "partitioning": "DAY on datetime",
+  "clustering": ["geometry", "agency"],
+  "fields": [
+    { "name": "id",           "type": "STRING",    "description": "STAC item ID" },
+    { "name": "agency",       "type": "STRING",    "description": "esa" },
+    { "name": "collection",   "type": "STRING",    "description": "E.g. SENTINEL-2" },
+    { "name": "datetime",     "type": "TIMESTAMP", "description": "Observation datetime UTC" },
+    { "name": "geometry",     "type": "GEOGRAPHY", "description": "Sentinel scene footprint WGS84" },
+    { "name": "cloud_cover",  "type": "FLOAT64",   "description": "Cloud cover from ESA eo:cloud_cover" },
+    { "name": "platform",     "type": "STRING",    "description": "E.g. sentinel-2a | sentinel-2b" },
+    { "name": "instruments",  "type": "STRING",    "description": "MSI for Sentinel-2" },
+    { "name": "raw_metadata", "type": "JSON",      "description": "Full STAC item JSON" },
+    { "name": "ingested_at",  "type": "TIMESTAMP", "description": "Pipeline ingestion timestamp" }
+  ],
+  "notes": "ESA CDSE adopted STAC as the primary interface in 2025. Legacy OpenSearch/SciHub endpoints decommissioned Q1 2026."
+}
